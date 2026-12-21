@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WattWise</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eaf0f2;--card:#fff;--tx:#10222b;--mut:#587079;--bd:#d3dee2;--ac:#e89f00;--ink:#10222b;--inkt:#f1f6f7;--good:#17855b;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b161c;--card:#12232b;--tx:#e7f0f2;--mut:#8fa8b1;--bd:#25404a;--ac:#ffb81f;--ink:#050c10;--inkt:#e7f0f2;--good:#3ccf97;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b161c;--card:#12232b;--tx:#e7f0f2;--mut:#8fa8b1;--bd:#25404a;--ac:#ffb81f;--ink:#050c10;--inkt:#e7f0f2;--good:#3ccf97;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:18px}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:var(--ac);font-size:18px}
+.meter{background:var(--ink);color:var(--inkt);border-radius:18px;padding:24px;display:grid;gap:20px;grid-template-columns:1.2fr 1fr;align-items:center}
+.meter h1{margin:0 0 6px;font-size:clamp(22px,4vw,32px);line-height:1.2;max-width:22ch}
+.meter p{margin:0;color:#9fb6be;max-width:48ch}
+.reg{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.reg span{font:700 clamp(26px,6vw,40px)/1 ui-monospace,Menlo,Consolas,monospace;background:#000;color:#fff;border:1px solid #2c444e;border-radius:6px;padding:10px 8px;min-width:1.4ch;text-align:center}
+.reg span.dec{background:var(--ac);color:#10222b}
+.regl{text-align:right;color:#9fb6be;font-size:13px;margin-top:8px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.card h2{margin:0 0 12px;font-size:18px}
+.full{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 10px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.row5{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr 1fr 1fr}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px}
+button.pri{background:var(--ac);border-color:var(--ac);color:#10222b;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chips button{padding:5px 10px;font-size:14px;border-radius:99px}
+.chips button:hover{border-color:var(--ac)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd)}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td button{padding:3px 9px}
+.empty{color:var(--mut);padding:14px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--bg);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--mut)}
+.bill b{color:var(--ac)}
+.bar{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--ac)}
+.bar span:last-child{text-align:right;color:var(--mut)}
+.tips{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.tips li{border-left:4px solid var(--good);padding:2px 0 2px 12px}
+.tips li small{color:var(--good);display:block}
+.save{background:var(--bg);border-radius:10px;padding:12px;margin-bottom:14px}
+.save b{color:var(--good)}
+footer{color:var(--mut);font-size:13px;margin-top:20px}
+@media (max-width:760px){.meter,.grid{grid-template-columns:1fr}.reg,.regl{justify-content:flex-start;text-align:left}.row5{grid-template-columns:1fr 1fr}.row5>:first-child{grid-column:1/-1}.bar{grid-template-columns:90px 1fr 60px}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:500}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--tx)}
+header.top{flex-wrap:wrap}
+.grid>*{min-width:0}
+h2.sec{font-size:24px;margin:44px 0 4px}
+.lead{color:var(--mut);margin:0;max-width:65ch}
+.three{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin-top:16px}
+.three h3{margin:0 0 4px;font-size:16px}.three p{margin:0;color:var(--mut)}
+.formula{font:700 clamp(15px,2.6vw,19px)/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--ink);color:var(--inkt);border-radius:14px;padding:18px;margin-top:16px}
+.formula small{display:block;font:400 14px/1.6 system-ui,sans-serif;color:#9fb6be;margin-top:8px}
+.note{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14px}
+.src{padding-left:18px;color:var(--mut)}.src b{color:var(--tx)}
+@media (max-width:760px){.three{grid-template-columns:1fr}nav{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="top"><div class="logo" aria-hidden="true">⚡</div>WattWise<nav><a href="#calculator">Calculator</a><a href="#advisor">Saving advisor</a><a href="#how">How it works</a><a href="#impact">Impact</a><a href="#about">About</a></nav></header>
+
+<section class="meter" aria-live="polite">
+  <div>
+    <h1>See what your appliances really cost each month</h1>
+    <p>Add each appliance with its power rating and daily use. WattWise totals your units, estimates the bill, and shows where you can cut it.</p>
+  </div>
+  <div>
+    <div class="reg" id="reg"></div>
+    <div class="regl">kWh used this month (last digit is a tenth)</div>
+  </div>
+</section>
+
+<div class="note" id="sample" hidden><span>These are example appliances. Clear them and add your own.</span><button type="button" id="clear">Clear examples</button></div>
+<div class="grid" id="calculator">
+  <section class="card">
+    <h2>Your tariff</h2>
+    <div class="row">
+      <div><label for="cur">Currency</label><select id="cur"><option>₹</option><option>$</option><option>€</option><option>£</option></select></div>
+      <div><label for="rate">Price per unit (kWh)</label><input id="rate" type="number" min="0" step="0.01" value="8"></div>
+      <div><label for="fixed">Fixed charge / month</label><input id="fixed" type="number" min="0" step="1" value="0"></div>
+    </div>
+    <p style="color:var(--mut);font-size:14px;margin:10px 0 0">Check your latest bill for the unit price. Use an average if your tariff has slabs.</p>
+  </section>
+
+  <section class="card">
+    <h2>Add an appliance</h2>
+    <div class="chips" id="chips"></div>
+    <form id="f" class="row5" autocomplete="off">
+      <div><label for="name">Appliance</label><input id="name" required maxlength="40" placeholder="e.g. Ceiling fan"></div>
+      <div><label for="w">Watts</label><input id="w" type="number" min="1" step="any" required></div>
+      <div><label for="q">Quantity</label><input id="q" type="number" min="1" step="1" value="1" required></div>
+      <div><label for="h">Hours/day</label><input id="h" type="number" min="0" max="24" step="0.1" value="4" required></div>
+      <div><label for="d">Days/month</label><input id="d" type="number" min="1" max="31" step="1" value="30" required></div>
+      <div style="grid-column:1/-1"><button class="pri" type="submit">Add appliance</button></div>
+    </form>
+  </section>
+
+  <section class="card full">
+    <h2>Your appliances</h2>
+    <div class="scroll"><table id="tbl"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Monthly estimate</h2>
+    <div class="stats" id="stats"></div>
+    <h2 style="margin-top:18px">Where the power goes</h2>
+    <div id="bars"></div>
+  </section>
+
+  <section class="card" id="advisor">
+    <h2>Energy-saving advisor</h2>
+    <div id="save"></div>
+    <ul class="tips" id="tips"></ul>
+  </section>
+</div>
+<h2 class="sec" id="how">How it works</h2><p class="lead">People often don't know how much electricity each appliance uses, and a bill is hard to connect to daily habits. WattWise does that in three steps.</p><div class="three"><div class="card"><h3>1. Enter</h3><p>Choose an appliance, its power rating in watts, quantity and daily usage hours.</p></div><div class="card"><h3>2. Calculate</h3><p>WattWise estimates daily and monthly energy use in kilowatt-hours (kWh) and the cost.</p></div><div class="card"><h3>3. Improve</h3><p>You get saving tips based on the appliances and usage you entered.</p></div></div><div class="formula">Energy (kWh) = Power (W) × Hours × Quantity ÷ 1,000<small>Example: a 60 W fan used 8 hours a day uses 0.48 kWh per day, or 14.4 kWh in 30 days. Cost = kWh × rate.</small></div><h2 class="sec" id="impact">Sustainability impact</h2><p class="lead">Low-cost, awareness-based sustainability with no special hardware, for homes, hostels and classrooms.</p><div class="three"><div class="card"><h3>Environmental</h3><p>Encourages less electricity waste and more mindful energy use.</p></div><div class="card"><h3>Economic</h3><p>Helps you understand possible electricity costs and savings.</p></div><div class="card"><h3>Social</h3><p>Makes energy awareness accessible without buying extra hardware.</p></div></div><div class="three"><div class="card"><h3>SDG 7: Affordable and Clean Energy</h3><p>The project's strongest link. Encourages efficient electricity use.</p></div><div class="card"><h3>SDG 12: Responsible Consumption</h3><p>Helps you spot avoidable electricity consumption.</p></div><div class="card"><h3>SDG 13: Climate Action</h3><p>Can indirectly help when users cut unnecessary use.</p></div></div><h2 class="sec" id="about">About the project</h2><p class="lead">A Sustainable Development Project by Krishna Pandey, First-Year B.Tech. Built with HTML, CSS and JavaScript. Use energy wisely. Waste less.</p><ul class="src"><li><b>BEE, Standards &amp; Labelling Programme</b>: comparing appliance energy performance</li><li><b>Agrawal et al., CEEW, 2020</b>: awareness and adoption of efficient appliances in Indian households</li><li><b>Singh, Mantha &amp; Phalle, 2018</b>: electricity-saving potential of appliances in urban Indian homes</li><li><b>BEE &amp; CLASP, 2024 Household Survey</b>: appliance ownership and electricity-use behaviour</li><li><b>U.S. Department of Energy, Home Energy Checklist</b>: practical saving habits</li></ul><footer>Estimates use rated wattage × hours of use. Real consumption varies with settings, age and load (fridges and ACs cycle on and off), so enter average running watts for the best accuracy.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const PRE=[["LED bulb",9,5],["Ceiling fan",75,10],["Air conditioner",1500,8],["Refrigerator",150,8],["Television",100,4],["Laptop",60,6],["Washing machine",500,1],["Water heater",2000,1],["Microwave",1200,0.3],["Iron",1000,0.5],["Wi-Fi router",10,24],["Desktop PC",250,5]];
+const TIPS=[
+[/\bled\b/i,"LEDs are already efficient. Switch them off in empty rooms and use daylight when you can.",.1],
+[/air ?cond|\bac\b|cooler/i,"Set the AC to 24–26 °C and run a fan with it. Each degree higher trims roughly 6% of cooling energy. Clean filters monthly.",.15],
+[/bulb|light|tube|lamp/i,"Replace old bulbs and tube lights with LEDs, which use up to 80% less power for the same light.",.5],
+[/heater|geyser|boiler/i,"Put the water heater on a timer, insulate the tank and heat water only 15–20 minutes before use.",.25],
+[/fridge|refrigerator|freezer/i,"Keep the fridge at 3–4 °C, let food cool before storing it, and clean the coils twice a year.",.1],
+[/fan/i,"Swap old fans for BLDC models, which draw about 30–35 W instead of 75 W.",.4],
+[/\btv\b|television/i,"Lower screen brightness, use eco mode and switch the TV off at the socket, not just the remote.",.1],
+[/wash/i,"Wash full loads in cold water and air-dry clothes in sunlight.",.2],
+[/iron/i,"Iron clothes in one batch and switch off just before the last few items.",.15],
+[/pc|laptop|computer|monitor/i,"Turn on sleep mode and unplug chargers and monitors when you aren’t using them.",.15],
+[/microwave|oven|induction|kettle|toaster/i,"Use lids, right-sized vessels and batch cooking to shorten heating time.",.1]];
+const GEN=["Unplug chargers and switch off standby devices. Idle gadgets can add 5–10% to a bill.","Choose appliances with a five-star energy label when replacing old ones. The higher price is usually repaid in a few years.","If your tariff has peak and off-peak rates, run heavy loads like washing and water heating off-peak.","Open curtains and windows for daylight and cross-ventilation before switching on lights and the AC."];
+const CO2=0.82; // kg CO2 per kWh, typical grid average; varies by country
+let items=[],S={cur:"₹",rate:8,fixed:0},seen=false;
+try{const s=JSON.parse(localStorage.getItem("wattwise")||"null");if(s){seen=true;items=s.items||[];S=Object.assign(S,s.S||{})}}catch(e){}
+if(!seen)items=[["Ceiling fan",75,3,10],["Air conditioner",1500,1,6],["Refrigerator",150,1,8],["LED bulb",9,6,5],["Television",100,1,4]].map((a,k)=>({id:"ex"+k,ex:true,name:a[0],w:a[1],q:a[2],h:a[3],d:30}));
+function save(){try{localStorage.setItem("wattwise",JSON.stringify({items,S}))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kwh=i=>i.w*i.q*i.h*i.d/1000;
+const money=v=>S.cur+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+function render(){
+  const tot=items.reduce((a,i)=>a+kwh(i),0),energy=tot*S.rate,bill=items.length?energy+S.fixed:0;
+  const digits=String(Math.min(99999,Math.round(tot*10))).padStart(5,"0");
+  $("reg").innerHTML=[...digits].map((d,k)=>`<span class="${k==4?"dec":""}">${d}</span>`).join("");
+  // table
+  $("tbl").innerHTML=items.length?`<tr><th>Appliance</th><th class="n">Watts</th><th class="n">Qty</th><th class="n">Hrs/day</th><th class="n">kWh/month</th><th class="n">Cost</th><th></th></tr>`+items.map(i=>`<tr><td>${esc(i.name)}</td><td class="n">${i.w}</td><td class="n">${i.q}</td><td class="n">${i.h}</td><td class="n">${kwh(i).toFixed(1)}</td><td class="n">${money(kwh(i)*S.rate)}</td><td><button data-rm="${i.id}" aria-label="Remove ${esc(i.name)}">Remove</button></td></tr>`).join(""):`<tr><td class="empty">Nothing added yet. Tap a quick-add button above or enter your first appliance.</td></tr>`;
+  // stats
+  $("stats").innerHTML=`<div class="stat bill"><small>Estimated monthly bill</small><b>${money(bill)}</b></div><div class="stat"><small>Units per month</small><b>${tot.toFixed(1)} kWh</b></div><div class="stat"><small>Units per day (30-day average)</small><b>${(tot/30).toFixed(2)} kWh</b></div><div class="stat"><small>Cost per day</small><b>${money(bill/30)}</b></div><div class="stat"><small>CO₂ per month</small><b>${(tot*CO2).toFixed(0)} kg</b></div>`;
+  // bars
+  const sorted=[...items].sort((a,b)=>kwh(b)-kwh(a)),mx=sorted.length?kwh(sorted[0]):1;
+  $("bars").innerHTML=sorted.length?sorted.map(i=>`<div class="bar"><span>${esc(i.name)}</span><span><i style="width:${Math.max(2,kwh(i)/mx*100)}%"></i></span><span>${tot?Math.round(kwh(i)/tot*100):0}%</span></div>`).join(""):`<div class="empty">Your breakdown appears here.</div>`;
+  // advice
+  let saved=0,tips=[];
+  items.forEach(i=>{for(const [re,t,f] of TIPS){if(re.test(i.name)){if(/fan/i.test(i.name)&&re.source=="fan"&&i.w<=40)break;saved+=kwh(i)*f;if(!tips.some(x=>x[0]==t))tips.push([t,i.name]);break}}});
+  if(sorted.length&&tot>0){const t=sorted[0];tips.unshift([`${t.name} is your biggest user at ${Math.round(kwh(t)/tot*100)}% of your units. Start your savings here.`,"Top priority"])}
+  if(tot>250)tips.push(["Your usage is high enough that rooftop solar could pay for itself. Get a quote and ask about local subsidies or net metering.","Go further"]);
+  GEN.forEach(g=>tips.push([g,"Everyday habit"]));
+  $("save").innerHTML=saved>0?`<div class="save">Following the appliance tips below could save about <b>${saved.toFixed(0)} kWh</b> (<b>${money(saved*S.rate)}</b>) and <b>${(saved*CO2).toFixed(0)} kg CO₂</b> each month. This is an estimate based on typical savings.</div>`:"";
+  $("tips").innerHTML=tips.map(t=>`<li><small>${esc(t[1])}</small>${esc(t[0])}</li>`).join("");
+  $("sample").hidden=!items.some(i=>i.ex);
+  save();
+}
+$("chips").innerHTML=PRE.map((p,k)=>`<button type="button" data-p="${k}">${p[0]}</button>`).join("");
+$("chips").onclick=e=>{const k=e.target.dataset.p;if(k==null)return;const p=PRE[k];$("name").value=p[0];$("w").value=p[1];$("h").value=p[2];$("q").value=1;$("d").value=30;$("w").focus()};
+$("f").onsubmit=e=>{e.preventDefault();const g=id=>parseFloat($(id).value);
+  items.push({id:Date.now()+Math.random(),name:$("name").value.trim(),w:g("w"),q:g("q"),h:g("h"),d:g("d")});
+  $("f").reset();$("q").value=1;$("h").value=4;$("d").value=30;render();$("name").focus()};
+$("clear").onclick=()=>{items=items.filter(i=>!i.ex);render()};
+$("tbl").onclick=e=>{const id=e.target.dataset.rm;if(id){items=items.filter(i=>String(i.id)!==id);render()}};
+["cur","rate","fixed"].forEach(id=>$(id).oninput=()=>{S.cur=$("cur").value;S.rate=Math.max(0,parseFloat($("rate").value)||0);S.fixed=Math.max(0,parseFloat($("fixed").value)||0);render()});
+$("cur").value=S.cur;$("rate").value=S.rate;$("fixed").value=S.fixed;
+render();
+</script>
+</body>
+</html>
